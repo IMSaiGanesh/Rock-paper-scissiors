@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <!-- Remove these if you don't have the files -->
+    <!-- <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png"> -->
+    <!-- <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16x16.png"> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#667eea" />
+    <meta name="msapplication-TileColor" content="#667eea">
+    
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="Rock Paper Scissors Pro - Ultimate Gaming Experience" />
+    <meta
+      name="description"
+      content="Play the ultimate Rock Paper Scissors game with multiple themes, AI difficulty levels, and stunning animations. Challenge smart AI opponents and master your strategy!"
+    />
+    <meta name="keywords" content="rock paper scissors, game, react, online game, strategy, entertainment, puzzle" />
+    <meta name="author" content="Rock Paper Scissors Pro" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rock-paper-scissors-pro.com/" />
+    <meta property="og:title" content="Rock Paper Scissors Pro - Ultimate Gaming Experience" />
+    <meta property="og:description" content="Play the ultimate Rock Paper Scissors game with multiple themes, AI difficulty levels, and stunning animations." />
+    <meta property="og:image" content="%PUBLIC_URL%/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://rock-paper-scissors-pro.com/" />
+    <meta property="twitter:title" content="Rock Paper Scissors Pro - Ultimate Gaming Experience" />
+    <meta property="twitter:description" content="Play the ultimate Rock Paper Scissors game with multiple themes and AI opponents." />
+    <meta property="twitter:image" content="%PUBLIC_URL%/social-preview.png" />
+
+    <!-- Apple Touch Icons - Keep only what you have -->
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <!-- Remove unused apple touch icons if you don't have the files -->
+
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    
+    <!-- Preload and Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+    <!-- Remove preload for logo if not used immediately -->
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    
+    <title>Rock Paper Scissors Pro 🎮 - Play Now!</title>
+    
+    <style>
+      /* Critical CSS - Loads immediately */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+          'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background: #0f1419;
+        overflow-x: hidden;
+      }
+      
+      #root {
+        min-height: 100vh;
+      }
+      
+      /* Enhanced Loading Screen */
+      #loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-family: 'Inter', sans-serif;
+        z-index: 9999;
+        transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+      }
+      
+      .loading-container {
+        text-align: center;
+        padding: 2rem;
+        max-width: 400px;
+      }
+      
+      .loading-logo {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        animation: bounce 2s infinite;
+      }
+      
+      .loading-spinner {
+        width: 60px;
+        height: 60px;
+        border: 3px solid rgba(255, 255, 255, 0.1);
+        border-top: 3px solid #667eea;
+        border-right: 3px solid #764ba2;
+        border-radius: 50%;
+        animation: spin 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+        margin: 0 auto 2rem;
+      }
+      
+      .loading-text {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .loading-subtext {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        line-height: 1.5;
+      }
+      
+      .loading-progress {
+        width: 200px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 2px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+      
+      .loading-progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border-radius: 2px;
+        animation: progress 2s ease-in-out infinite;
+        transform-origin: left;
+      }
+      
+      .loading-features {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+      }
+      
+      .feature {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.9rem;
+      }
+      
+      .feature-icon {
+        font-size: 1.2rem;
+      }
+      
+      /* Loading Animations */
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+        40% { transform: translateY(-10px); }
+        60% { transform: translateY(-5px); }
+      }
+      
+      @keyframes progress {
+        0% { transform: scaleX(0); }
+        50% { transform: scaleX(0.7); }
+        100% { transform: scaleX(0); }
+      }
+      
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .loading-container > * {
+        animation: fadeInUp 0.6s ease-out both;
+      }
+      
+      .loading-container > *:nth-child(1) { animation-delay: 0.1s; }
+      .loading-container > *:nth-child(2) { animation-delay: 0.2s; }
+      .loading-container > *:nth-child(3) { animation-delay: 0.3s; }
+      .loading-container > *:nth-child(4) { animation-delay: 0.4s; }
+      .loading-container > *:nth-child(5) { animation-delay: 0.5s; }
+      
+      /* No Script Styles */
+      noscript div {
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        color: white;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+      }
+      
+      noscript h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      noscript p {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        color: rgba(255, 255, 255, 0.8);
+        max-width: 500px;
+        line-height: 1.6;
+      }
+      
+      /* Performance optimizations */
+      .loading-screen-hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      
+      /* Reduced motion support */
+      @media (prefers-reduced-motion: reduce) {
+        .loading-spinner,
+        .loading-progress-bar,
+        .loading-logo {
+          animation: none;
+        }
+        
+        .loading-container > * {
+          animation: none;
+          opacity: 1;
+        }
+      }
+      
+      /* Mobile optimizations */
+      @media (max-width: 768px) {
+        .loading-container {
+          padding: 1rem;
+        }
+        
+        .loading-text {
+          font-size: 1.3rem;
+        }
+        
+        .loading-subtext {
+          font-size: 0.9rem;
+        }
+        
+        .loading-features {
+          gap: 1rem;
+        }
+        
+        .feature {
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+    
+    <script>
+      // Enhanced loading screen with progress simulation
+      (function() {
+        'use strict';
+        
+        // Performance monitoring
+        const loadStartTime = performance.now();
+        
+        // Enhanced loading screen controller
+        class LoadingScreen {
+          constructor() {
+            this.screen = document.getElementById('loading-screen');
+            this.progressBar = document.querySelector('.loading-progress-bar');
+            this.progress = 0;
+            this.minDisplayTime = 1200; // Minimum display time in ms
+            this.startTime = Date.now();
+            
+            if (this.screen) {
+              this.init();
+            }
+          }
+          
+          init() {
+            this.simulateProgress();
+            this.waitForLoad();
+          }
+          
+          simulateProgress() {
+            const intervals = [10, 25, 40, 60, 80, 90, 95];
+            intervals.forEach((percent, index) => {
+              setTimeout(() => {
+                this.progress = percent;
+                this.updateProgress();
+              }, (index + 1) * 200);
+            });
+          }
+          
+          updateProgress() {
+            if (this.progressBar) {
+              this.progressBar.style.transform = `scaleX(${this.progress / 100})`;
+            }
+          }
+          
+          waitForLoad() {
+            const minTimePassed = () => {
+              return Date.now() - this.startTime >= this.minDisplayTime;
+            };
+            
+            const checkLoad = () => {
+              if (document.readyState === 'complete' && minTimePassed()) {
+                this.hide();
+              } else {
+                setTimeout(checkLoad, 100);
+              }
+            };
+            
+            if (document.readyState === 'complete' && minTimePassed()) {
+              this.hide();
+            } else {
+              window.addEventListener('load', () => {
+                if (minTimePassed()) {
+                  this.hide();
+                } else {
+                  setTimeout(() => this.hide(), this.minDisplayTime - (Date.now() - this.startTime));
+                }
+              });
+              
+              // Fallback
+              setTimeout(() => this.hide(), 8000);
+            }
+          }
+          
+          hide() {
+            if (!this.screen || !this.screen.parentNode) return;
+            
+            this.screen.classList.add('loading-screen-hidden');
+            setTimeout(() => {
+              if (this.screen.parentNode) {
+                this.screen.parentNode.removeChild(this.screen);
+              }
+              
+              // Log performance only if meaningful
+              const loadTime = performance.now() - loadStartTime;
+              if (loadTime > 100) {
+                console.log(`🚀 App loaded in ${loadTime.toFixed(2)}ms`);
+              }
+            }, 800);
+          }
+        }
+        
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', () => new LoadingScreen());
+        } else {
+          new LoadingScreen();
+        }
+        
+        // Service Worker Registration (for PWA) - Only in production
+        if ('serviceWorker' in navigator && window.location.hostname !== 'localhost') {
+          window.addEventListener('load', function() {
+            navigator.serviceWorker.register('/sw.js')
+              .then(function(registration) {
+                console.log('SW registered successfully for production');
+              })
+              .catch(function(registrationError) {
+                console.log('SW registration skipped in development');
+              });
+          });
+        }
+        
+        // Theme detection
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        if (prefersDarkScheme.matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <div>
+        <h1>🎮 JavaScript Required</h1>
+        <p>This interactive Rock Paper Scissors game requires JavaScript to function properly.</p>
+        <p>Please enable JavaScript in your browser settings to enjoy the full gaming experience.</p>
+        <p style="margin-top: 2rem; font-size: 1rem; color: rgba(255,255,255,0.6);">
+          Features you'll miss without JavaScript:<br>
+          • Real-time gameplay • Multiple themes • AI opponents • Score tracking • Beautiful animations
+        </p>
+      </div>
+    </noscript>
+    
+    <div id="loading-screen">
+      <div class="loading-container">
+        <div class="loading-logo">🎮</div>
+        <div class="loading-spinner"></div>
+        <h1 class="loading-text">Rock Paper Scissors Pro</h1>
+        <p class="loading-subtext">Loading ultimate gaming experience...</p>
+        <div class="loading-progress">
+          <div class="loading-progress-bar"></div>
+        </div>
+        <div class="loading-features">
+          <div class="feature">
+            <span class="feature-icon">🎨</span>
+            <span>6 Themes</span>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">🤖</span>
+            <span>Smart AI</span>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">⚡</span>
+            <span>Fast & Smooth</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="root"></div>
+    
+    <!-- Performance monitoring -->
+    <script>
+      // Performance observer for core web vitals
+      if ('PerformanceObserver' in window) {
+        try {
+          const observer = new PerformanceObserver((list) => {
+            list.getEntries().forEach((entry) => {
+              if (entry.value !== undefined) {
+                console.log(`${entry.name}: ${entry.value}`);
+              }
+            });
+          });
+          
+          observer.observe({ 
+            entryTypes: ['paint', 'largest-contentful-paint', 'first-input', 'navigation'] 
+          });
+        } catch (e) {
+          console.log('Performance monitoring not supported');
+        }
+      }
+    </script>
+  </body>
+</html>
